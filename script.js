@@ -96,8 +96,8 @@
   function breathTick() {
     const step = breathSteps[breathIndex]; breathPhase.textContent = step.name; breathCount.textContent = `${breathRemaining} сек.`;
     breathOrbit.className = `breath-orbit ${step.cls}`;
-    breathRemaining--;
-    if (breathRemaining < 0) { breathIndex = (breathIndex + 1) % breathSteps.length; breathRemaining = breathSteps[breathIndex].seconds; }
+    if (breathRemaining <= 1) { breathIndex = (breathIndex + 1) % breathSteps.length; breathRemaining = breathSteps[breathIndex].seconds; }
+    else breathRemaining--;
   }
   breathButton.addEventListener('click', () => {
     breathRunning = !breathRunning;
