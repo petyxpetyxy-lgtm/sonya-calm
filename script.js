@@ -2,90 +2,6 @@
   const navButtons = [...document.querySelectorAll('.nav-button')];
   const particleScreen = document.querySelector('#particlesScreen');
   const drawingScreen = document.querySelector('#drawingScreen');
-  const particleCanvas = document.querySelector('#particleCanvas');
-  const pctx = particleCanvas.getContext('2d');
-  const stage = document.querySelector('#particleStage');
-  const gatherButton = document.querySelector('#gatherButton');
-  const gatherLabel = document.querySelector('#gatherLabel');
-  const particleHint = document.querySelector('#particleHint');
-  let particles = [];
-  let pWidth = 0, pHeight = 0, dpr = 1;
-  let pointer = { x: 0, y: 0, active: false };
-  let gather = true;
-  let frame = 0;
-
-  function resizeParticles() {
-    const rect = stage.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    pWidth = rect.width; pHeight = rect.height; dpr = Math.min(devicePixelRatio || 1, 2);
-    particleCanvas.width = Math.round(pWidth * dpr); particleCanvas.height = Math.round(pHeight * dpr);
-    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const total = Math.min(520, Math.max(240, Math.round(pWidth * pHeight / 430)));
-    document.querySelector('#particleCount').textContent = total;
-    particles = Array.from({ length: total }, (_, i) => ({
-      x: Math.random() * pWidth, y: Math.random() * pHeight,
-      vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
-      r: Math.random() * 1.55 + .45, hue: (i * 137.5 + Math.random() * 30) % 360,
-      phase: Math.random() * Math.PI * 2, speed: Math.random() * .018 + .005
-    }));
-  }
-  const particleObserver = new ResizeObserver(resizeParticles);
-  particleObserver.observe(stage);
-  resizeParticles();
-
-  function animate() {
-    frame++;
-    pctx.fillStyle = 'rgba(5,8,18,.24)'; pctx.fillRect(0, 0, pWidth, pHeight);
-    const cx = pWidth / 2, cy = pHeight / 2;
-    for (const p of particles) {
-      p.phase += p.speed;
-      p.vx += Math.cos(p.phase) * .004 + (cx - p.x) * .000012;
-      p.vy += Math.sin(p.phase * .83) * .004 + (cy - p.y) * .000012;
-      if (pointer.active) {
-        const dx = pointer.x - p.x, dy = pointer.y - p.y, dist = Math.hypot(dx, dy) || 1;
-        const reach = 185;
-        if (dist < reach) {
-          const force = (1 - dist / reach) * (gather ? .082 : -.11);
-          p.vx += dx / dist * force; p.vy += dy / dist * force;
-        }
-      }
-      p.vx *= .986; p.vy *= .986;
-      const max = gather ? 3.8 : 4.5;
-      const velocity = Math.hypot(p.vx, p.vy);
-      if (velocity > max) { p.vx = p.vx / velocity * max; p.vy = p.vy / velocity * max; }
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < -5) p.x = pWidth + 5; else if (p.x > pWidth + 5) p.x = -5;
-      if (p.y < -5) p.y = pHeight + 5; else if (p.y > pHeight + 5) p.y = -5;
-      const glow = .38 + (Math.sin(p.phase * 2) + 1) * .26;
-      pctx.beginPath(); pctx.fillStyle = `hsla(${p.hue},88%,${68 + glow * 13}%,${glow})`;
-      pctx.shadowBlur = p.r > 1.35 ? 10 : 5; pctx.shadowColor = `hsla(${p.hue},100%,70%,.8)`;
-      pctx.arc(p.x, p.y, p.r * (1 + glow * .25), 0, Math.PI * 2); pctx.fill();
-      if (p.r > 1.5 && frame % 2 === 0) {
-        pctx.beginPath(); pctx.fillStyle = `hsla(${p.hue},95%,83%,${glow * .28})`;
-        pctx.arc(p.x - p.vx * 2, p.y - p.vy * 2, p.r * 2, 0, Math.PI * 2); pctx.fill();
-      }
-    }
-    pctx.shadowBlur = 0;
-    requestAnimationFrame(animate);
-  }
-  requestAnimationFrame(animate);
-
-  function pointFrom(event) { const r = particleCanvas.getBoundingClientRect(); pointer.x = event.clientX - r.left; pointer.y = event.clientY - r.top; }
-  particleCanvas.addEventListener('pointerdown', event => { particleCanvas.setPointerCapture(event.pointerId); pointFrom(event); pointer.active = true; });
-  particleCanvas.addEventListener('pointermove', event => { pointFrom(event); pointer.active = event.pointerType === 'mouse' || event.buttons > 0; });
-  particleCanvas.addEventListener('pointerup', () => { pointer.active = false; });
-  particleCanvas.addEventListener('pointercancel', () => { pointer.active = false; });
-  particleCanvas.addEventListener('pointerleave', () => { pointer.active = false; });
-  gatherButton.addEventListener('click', () => {
-    gather = !gather; gatherButton.setAttribute('aria-pressed', String(gather));
-    gatherLabel.textContent = gather ? 'Собирать частицы' : 'Разгонять частицы';
-    particleHint.textContent = gather ? 'Зажми и веди пальцем' : 'Раздвигай свет ладонью';
-  });
-  document.querySelector('#shuffleButton').addEventListener('click', () => {
-    const cx = pWidth / 2, cy = pHeight / 2;
-    particles.forEach(p => { const a = Math.random() * Math.PI * 2, speed = Math.random() * 4 + 1.2; p.vx += Math.cos(a) * speed; p.vy += Math.sin(a) * speed; p.x = cx + (Math.random() - .5) * pWidth * .42; p.y = cy + (Math.random() - .5) * pHeight * .42; });
-  });
-
   const breathButton = document.querySelector('#breathButton');
   const breathOrbit = document.querySelector('#breathOrbit');
   const breathPhase = document.querySelector('#breathPhase');
@@ -110,7 +26,7 @@
     navButtons.forEach(item => { item.classList.toggle('active', item === button); item.setAttribute('aria-selected', String(item === button)); });
     particleScreen.hidden = drawing; particleScreen.classList.toggle('active', !drawing);
     drawingScreen.hidden = !drawing; drawingScreen.classList.toggle('active', drawing);
-    if (drawing) resizeDrawing(); else resizeParticles();
+    if (drawing) resizeDrawing();
   }));
 
   const drawingCanvas = document.querySelector('#drawingCanvas');
@@ -138,7 +54,6 @@
   brushSize.addEventListener('input', () => { document.querySelector('#brushSizeValue').textContent = brushSize.value; });
   document.querySelector('#clearDrawingButton').addEventListener('click', () => { if (confirm('Очистить рисунок и начать заново?')) { dctx.clearRect(0, 0, drawingCanvas.width, drawingCanvas.height); document.querySelector('#paperHint').style.opacity = ''; } });
   document.querySelector('#downloadDrawingButton').addEventListener('click', () => { const link = document.createElement('a'); link.download = 'рисунок-для-сони.png'; link.href = drawingCanvas.toDataURL('image/png'); link.click(); });
-  window.addEventListener('resize', () => { resizeParticles(); if (!drawingScreen.hidden) resizeDrawing(); });
 
   const compliments = [
     'Соня, ты самая красивая — и внутри, и снаружи.',
