@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Тихий антистресс уголок для Сони: светящиеся частицы, дыхание и рисование.">
+  <title>Тихое место для Сони</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Тихое место для Сони">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span><strong>тихое место</strong><small>ДЛЯ СОНЬКИ</small></span>
+      </a>
+      <nav class="mode-nav" aria-label="Режим">
+        <button class="nav-button active" data-screen="particles" aria-selected="true">Частицы</button>
+        <button class="nav-button" data-screen="drawing" aria-selected="false">Рисовать</button>
+      </nav>
+      <div class="top-note"><span class="live-dot"></span>тут можно выдохнуть</div>
+    </header>
+
+    <main>
+      <section class="screen particle-screen active" id="particlesScreen" aria-label="Игра с частицами">
+        <div class="particle-layout">
+          <div class="intro-column">
+            <div class="eyebrow"><span></span> ПАУЗА ДЛЯ СЕБЯ</div>
+            <h1>Выдохни,<br><em>Соня.</em></h1>
+            <p class="intro-copy">Смотри, как свет движется в темноте. Проведи пальцем по экрану и собери его в ладони.</p>
+            <div class="breath-card">
+              <div class="breath-top"><span class="breath-icon">◌</span><div><strong>Мягкое дыхание</strong><small>4 секунды вдох · 6 секунд выдох</small></div></div>
+              <div class="breath-row"><div class="breath-orbit" id="breathOrbit"><div class="breath-core"></div></div><div class="breath-instruction"><span id="breathPhase">Сделай паузу</span><small id="breathCount">в своём темпе</small></div><button class="breath-button" id="breathButton" type="button">Начать</button></div>
+            </div>
+            <p class="gentle-note">Ничего не нужно успевать. Просто побудь здесь.</p>
+          </div>
+
+          <div class="particle-panel">
+            <div class="particle-panel-top"><span><i></i> СВЕТЯЩИЙСЯ ПОТОК</span><button id="shuffleButton" class="quiet-icon" type="button" aria-label="Перемешать частицы" title="Перемешать">⤨</button></div>
+            <div class="particle-stage" id="particleStage"><canvas id="particleCanvas" aria-label="Интерактивные цветные частицы"></canvas><div class="stage-vignette"></div><div class="stage-caption"><span class="stage-caption-dot"></span><span id="particleHint">Зажми и веди пальцем</span></div></div>
+            <div class="particle-actions"><button class="gather-button" id="gatherButton" type="button" aria-pressed="true"><span class="gather-symbol">✳</span><span id="gatherLabel">Собирать частицы</span></button><span class="particle-count"><span id="particleCount">520</span> искорок</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen drawing-screen" id="drawingScreen" aria-label="Спокойное рисование" hidden>
+        <div class="drawing-heading"><div><div class="eyebrow"><span></span> МИНУТА ДЛЯ ТВОРЧЕСТВА</div><h2>Пусть рука рисует.</h2><p>Здесь не бывает неправильных линий.</p></div><div class="drawing-actions"><button class="small-button" id="eraserButton" type="button" aria-pressed="false">Ластик</button><button class="small-button" id="clearDrawingButton" type="button">Очистить</button><button class="download-button" id="downloadDrawingButton" type="button">Скачать</button></div></div>
+        <div class="drawing-tools"><div class="color-row" role="group" aria-label="Цвета для рисунка"><button class="draw-color selected" data-color="#f5a6c8" style="--draw:#f5a6c8" aria-label="Розовый"></button><button class="draw-color" data-color="#9bc9ff" style="--draw:#9bc9ff" aria-label="Голубой"></button><button class="draw-color" data-color="#b5f0d0" style="--draw:#b5f0d0" aria-label="Мятный"></button><button class="draw-color" data-color="#f6d389" style="--draw:#f6d389" aria-label="Золотой"></button><button class="draw-color" data-color="#c6a9ff" style="--draw:#c6a9ff" aria-label="Лавандовый"></button><label class="own-color" title="Свой цвет"><input id="drawColorPicker" type="color" value="#f5a6c8" aria-label="Выбрать цвет"><span>＋</span></label></div><label class="brush-size">Размер кисти <input id="brushSize" type="range" min="2" max="42" value="11"><output id="brushSizeValue">11</output></label></div>
+        <div class="drawing-paper"><canvas id="drawingCanvas" aria-label="Лист для рисования"></canvas><div class="paper-hint" id="paperHint">Нарисуй что-нибудь красивое, Соня ♡</div></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>бережно к себе <b>♡</b></span><span>маленькая передышка — тоже забота</span></footer>
+  </div>
+
+  <aside class="compliment-toast" id="complimentToast" role="status" aria-live="polite" aria-hidden="true"><span class="toast-spark">✦</span><div><small>СЛОВО ДЛЯ ТЕБЯ</small><p id="complimentText"></p></div><button id="closeToast" type="button" aria-label="Закрыть">×</button></aside>
+  <script src="script.js?v=1"></script>
+</body>
+</html>
