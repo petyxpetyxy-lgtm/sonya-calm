@@ -23,19 +23,33 @@
   font-size: .875rem;
   font-weight: 600;
 }
-.game-external {
+.game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.game-external,
+.game-expand {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 9px;
+  background: transparent;
   color: #bfc9e8;
-  font-size: .75rem;
+  font-size: .8125rem;
   text-decoration: none;
+  cursor: pointer;
+}
+.game-expand {
+  background: #252f50;
+  color: #f1f3ff;
 }
 .game-external:hover,
-.game-external:focus-visible {
+.game-external:focus-visible,
+.game-expand:hover,
+.game-expand:focus-visible {
   border-color: #b7c3ec;
   color: #fff;
 }
@@ -54,6 +68,35 @@
   width: 100%;
   height: 100%;
   border: 0;
+}
+body.game-expanded {
+  overflow: hidden;
+}
+.game-expanded .particle-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  border: 0;
+  border-radius: 0;
+  background: #080b14;
+}
+.game-expanded .game-header {
+  margin-bottom: 0;
+}
+.game-expanded .particle-stage {
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.game-expanded :is(.topbar, .intro-column, .site-footer) {
+  visibility: hidden;
 }
 @media (max-width: 720px) {
   .particle-stage {

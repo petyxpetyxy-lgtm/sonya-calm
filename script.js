@@ -2,6 +2,24 @@
   const navButtons = [...document.querySelectorAll('.nav-button')];
   const particleScreen = document.querySelector('#particlesScreen');
   const drawingScreen = document.querySelector('#drawingScreen');
+  const gameExpand = document.querySelector('#gameExpand');
+
+  function setGameExpanded(expanded) {
+    document.body.classList.toggle('game-expanded', expanded);
+    gameExpand.setAttribute('aria-expanded', String(expanded));
+    gameExpand.textContent = expanded ? 'Свернуть' : 'На весь экран';
+  }
+
+  gameExpand.addEventListener('click', () => {
+    setGameExpanded(gameExpand.getAttribute('aria-expanded') === 'false');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && gameExpand.getAttribute('aria-expanded') === 'true') {
+      setGameExpanded(false);
+      gameExpand.focus();
+    }
+  });
+
   const breathButton = document.querySelector('#breathButton');
   const breathOrbit = document.querySelector('#breathOrbit');
   const breathPhase = document.querySelector('#breathPhase');

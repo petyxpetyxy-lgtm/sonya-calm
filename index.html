@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Тихое место для Сони с игрой Triple A, дыханием и рисованием.">
   <title>Тихое место для Сони</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="app-shell">
@@ -38,10 +38,13 @@
 
           <section class="particle-panel" aria-labelledby="triple-a-title">
             <div class="game-header">
-              <h2 id="triple-a-title">Triple A · SungLab</h2>
-              <a class="game-external" href="https://sunglab.com/components/gallery/triplea/" target="_blank" rel="noopener noreferrer">Открыть отдельно</a>
+              <h2 id="triple-a-title">Triple A</h2>
+              <div class="game-controls">
+                <a class="game-external" href="https://sunglab.com/components/gallery/triplea/" target="_blank" rel="noopener noreferrer">Отдельно</a>
+                <button class="game-expand" id="gameExpand" type="button" aria-controls="gameStage" aria-expanded="false">На весь экран</button>
+              </div>
             </div>
-            <div class="particle-stage">
+            <div class="particle-stage" id="gameStage">
               <iframe class="game-frame" src="https://sunglab.com/components/gallery/triplea/"
                 title="Игра Triple A от SungLab" loading="lazy" referrerpolicy="no-referrer"></iframe>
             </div>
@@ -60,6 +63,6 @@
   </div>
 
   <aside class="compliment-toast" id="complimentToast" role="status" aria-live="polite" aria-hidden="true"><span class="toast-spark">✦</span><div><small>СЛОВО ДЛЯ ТЕБЯ</small><p id="complimentText"></p></div><button id="closeToast" type="button" aria-label="Закрыть">×</button></aside>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
